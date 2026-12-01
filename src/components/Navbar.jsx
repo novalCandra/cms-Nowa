@@ -16,19 +16,16 @@ export default function Navbar({ isDark, setIsDark }) {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
-    useEffect(() => setMobileOpen(false), [location])
-
     const navItemClass = (path) =>
-        `px-4 py-2 rounded-lg font-[Nunito] font-medium text-[15px] transition-all cursor-pointer ${
+        `px-4 py-2 rounded-full font-display font-medium text-[15px] transition-all cursor-pointer ${
             location.pathname === path
-                ? 'text-[#6EA8FF] bg-[rgba(110,168,255,0.1)]'
-                : isDark ? 'text-[#E8E8F0]' : 'text-[#1A1A2E]'
+            ? 'bg-primary-container text-on-primary shadow-sm'
+            : isDark ? 'text-white' : 'text-on-surface'
         }`
 
     const mobileItemClass = (path) =>
-        `py-3.5 border-b font-[Plus_Jakarta_Sans] font-semibold text-lg ${
-            isDark ? 'border-[rgba(110,168,255,0.1)]' : 'border-[rgba(110,168,255,0.2)]'
-        } ${location.pathname === path ? 'text-[#6EA8FF]' : isDark ? 'text-[#E8E8F0]' : 'text-[#1A1A2E]'}`
+        `py-3.5 border-b font-display font-semibold text-lg ${isDark ? 'border-white/10' : 'border-outline/20'
+        } ${location.pathname === path ? 'text-primary-container' : isDark ? 'text-on-surface' : 'text-on-surface'}`
 
     return (
         <>
@@ -36,28 +33,26 @@ export default function Navbar({ isDark, setIsDark }) {
                 initial={{ y: -80, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`fixed top-0 left-0 right-0 z-[1000] px-8 transition-all duration-400 ${scrolled
+                className={`fixed top-0 left-0 right-0 z-[1000] px-6 transition-all duration-400 ${scrolled
                         ? isDark
-                            ? 'bg-[rgba(10,10,15,0.92)] backdrop-blur-xl border-b border-[rgba(110,168,255,0.1)]'
-                            : 'bg-[rgba(240,244,255,0.92)] backdrop-blur-xl border-b border-[rgba(110,168,255,0.2)]'
+                        ? 'bg-[#0f0e17]/95 backdrop-blur-xl border-b border-white/10'
+                        : 'bg-surface/95 backdrop-blur-xl border-b border-outline-variant/60'
                         : 'bg-transparent'
                     }`}
             >
-                <div className="max-w-[1280px] mx-auto flex items-center justify-between h-[72px]">
-                    {/* Logo */}
+                <div className="max-w-[1240px] mx-auto flex items-center justify-between h-[72px]">
                     <Link to="/" className="no-underline">
                         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="flex items-center cursor-pointer">
                             <img
                                 key={isDark ? 'logo-dark' : 'logo-light'}
                                 src={isDark ? logoNowaDark : logoNowaLight}
                                 alt="NOWA"
-                                className="h-[150px] w-auto block select-none transition-opacity duration-300"
+                                className="h-10 w-auto block select-none transition-opacity duration-300"
                             />
                         </motion.div>
                     </Link>
 
-                    {/* Desktop Links */}
-                    <div className="hidden md:flex gap-2 items-center">
+                    <div className="hidden md:flex gap-3 items-center">
                         <Link to="/" className="no-underline">
                             <motion.div whileHover={{ y: -1 }} className={navItemClass('/')}>Beranda</motion.div>
                         </Link>
@@ -75,16 +70,14 @@ export default function Navbar({ isDark, setIsDark }) {
                         </Link>
                     </div>
 
-                    {/* Right Controls */}
                     <div className="flex gap-3 items-center">
-                        {/* Dark Mode Toggle */}
                         <motion.button
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
                             onClick={() => setIsDark(!isDark)}
-                            className={`w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-all ${isDark
-                                    ? 'border-[rgba(110,168,255,0.1)] bg-[rgba(110,168,255,0.08)] text-[#E8E8F0]'
-                                    : 'border-[rgba(110,168,255,0.2)] bg-[rgba(110,168,255,0.12)] text-[#1A1A2E]'
+                            className={`w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-all ${isDark
+                                ? 'border-white/10 bg-white/5 text-on-surface'
+                                : 'border-outline/40 bg-surface-container-low text-on-surface'
                                 }`}
                         >
                             <AnimatePresence mode="wait">
@@ -100,22 +93,20 @@ export default function Navbar({ isDark, setIsDark }) {
                             </AnimatePresence>
                         </motion.button>
 
-                        {/* CTA Button */}
                         <Link to="/kontak" className="no-underline hidden md:block">
                             <motion.button
-                                whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(110,168,255,0.35)' }}
+                                whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(83,35,230,0.35)' }}
                                 whileTap={{ scale: 0.97 }}
-                                className="px-[22px] py-2.5 rounded-xl border-none bg-gradient-to-r from-[#6EA8FF] to-[#A78BFA] text-white font-[Nunito] font-semibold text-sm cursor-pointer tracking-[0.01em]"
+                                className="px-6 py-2.5 rounded-full border-none bg-gradient-to-r from-[#5323e6] to-[#6c47ff] text-on-primary font-display font-semibold text-sm cursor-pointer tracking-[0.01em] shadow-[0_8px_20px_rgba(83,35,230,0.35)]"
                             >
                                 Mulai Proyek
                             </motion.button>
                         </Link>
 
-                        {/* Mobile Hamburger */}
                         <motion.button
                             whileTap={{ scale: 0.9 }}
                             onClick={() => setMobileOpen(!mobileOpen)}
-                            className={`md:hidden w-10 h-10 rounded-xl border bg-transparent cursor-pointer flex items-center justify-center transition-all ${isDark ? 'border-[rgba(110,168,255,0.1)] text-[#E8E8F0]' : 'border-[rgba(110,168,255,0.2)] text-[#1A1A2E]'
+                            className={`md:hidden w-10 h-10 rounded-full border bg-transparent cursor-pointer flex items-center justify-center transition-all ${isDark ? 'border-white/10 text-on-surface' : 'border-outline/40 text-on-surface'
                                 }`}
                         >
                             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -124,7 +115,6 @@ export default function Navbar({ isDark, setIsDark }) {
                 </div>
             </motion.nav>
 
-            {/* Mobile Menu */}
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
@@ -132,9 +122,9 @@ export default function Navbar({ isDark, setIsDark }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className={`fixed top-[72px] left-0 right-0 z-[999] backdrop-blur-xl px-8 py-6 border-b ${isDark
-                                ? 'bg-[rgba(10,10,15,0.97)] border-[rgba(110,168,255,0.1)]'
-                                : 'bg-[rgba(240,244,255,0.97)] border-[rgba(110,168,255,0.2)]'
+                        className={`fixed top-[72px] left-0 right-0 z-[999] backdrop-blur-xl px-6 py-6 border-b ${isDark
+                            ? 'bg-[#0f0e17]/97 border-white/10'
+                            : 'bg-surface/97 border-outline-variant/60'
                             }`}
                     >
                         <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.00 }}>
