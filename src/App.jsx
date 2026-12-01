@@ -2,8 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useDarkMode } from './hooks/useDarkMode'
 import { AuthProvider } from './hooks/useAuth'
 import { useAuth } from './hooks/useAuth'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import PublicLayout from './components/templates/PublicLayout'
 import Home from './pages/HomePage'
 import Services from './pages/ServicesPage'
 import Portfolio from './pages/PortofolioPage'
@@ -15,23 +14,6 @@ import AdminDashboard from './admin/pages/AdminDashboard'
 import AdminServices from './admin/pages/AdminServices'
 import AdminPortfolio from './admin/pages/AdminPortofolio'
 import AdminNews from './admin/pages/AdminNews'
-
-// PUBLIC LAYOUT
-function PublicLayout({ isDark, setIsDark, children }) {
-  return (
-    <div
-      className={`min-h-screen transition-colors duration-400 
-          ${isDark
-          ? 'bg-[#0A0A0F] text-[#E8E8F0] dark'
-          : 'bg-[#F0F4FF] text-[#1A1A2E] light'
-        }`}
-    >
-      <Navbar isDark={isDark} setIsDark={setIsDark} />
-      {children}
-      <Footer isDark={isDark} />
-    </div>
-  )
-}
 
 // PROTECTED ROUTE
 function ProtectedAdmin({ children }) {
